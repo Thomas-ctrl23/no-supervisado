@@ -1,7 +1,9 @@
 # Dataset pesado de Kaggle (No commitear nunca)
 *.csv
+!backend/artifacts/grid_search.csv
 creditcard.csv
 creditcard.zip
+*.zip
 
 # Entornos virtuales Python
 .venv/
@@ -12,12 +14,14 @@ __pycache__/
 *$py.class
 .pytest_cache/
 
-# Node & Next.js
+# Node & Next.js / TypeScript
 node_modules/
 .next/
 out/
 build/
 dist/
+*.tsbuildinfo
+next-env.d.ts
 .DS_Store
 *.log
 
@@ -30,7 +34,7 @@ dist/
 .env.*.local
 *.env
 
-# Gráficos generados localmente
+# Gráficos generados localmente (permitir gráficos de documentación en docs/)
 *.png
+!docs/*.png
 *.jpg
-

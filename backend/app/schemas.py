@@ -1,14 +1,12 @@
 """
-Esquemas Pydantic para validación estricta de entrada y serialización de salida.
+Responsabilidad: Define los esquemas Pydantic para validar peticiones y serializar
+respuestas de predicción individual y salud del servicio.
 """
-from typing import List, Dict, Any, Optional
 from pydantic import BaseModel, Field
 
 
 class TransactionFeatures(BaseModel):
-    """
-    Representa una transacción con sus 30 características numéricas requeridas.
-    """
+    """Representa una transacción con sus 30 características numéricas requeridas."""
     Time: float = Field(default=0.0, description="Segundos transcurridos desde la primera transacción")
     V1: float = Field(default=0.0)
     V2: float = Field(default=0.0)
@@ -42,31 +40,18 @@ class TransactionFeatures(BaseModel):
 
 
 class PredictionResult(BaseModel):
-    """
-    Resultado de la clasificación no supervisada con DBSCAN.
-    """
+    """Resultado de la clasificación no supervisada basada en distancia a core samples."""
     is_fraud: bool = Field(..., description="True si la distancia al core sample supera eps")
     label: str = Field(..., description="'FRAUDE' o 'LEGÍTIMA'")
-    anomaly_score: float = Field(..., description="Proporción distancia / eps. Si es > 1.0 es anomalía")
+    anomaly_score: float = Field(..., description="Proporción distancia / eps (> 1.0 = anomalía)")
     distance_to_nearest_core: float = Field(..., description="Distancia euclidiana mínima en espacio PCA")
     eps: float = Field(..., description="Radio de vecindad épsilon del modelo")
 
 
-class BatchPredictionRequest(BaseModel):
-    transactions: List[TransactionFeatures]
-
-
-class BatchPredictionResponse(BaseModel):
-    total_processed: int
-    fraud_count: int
-    legitimate_count: int
-    results: List[PredictionResult]
-
-
 class HealthResponse(BaseModel):
+    """Estado actual del servicio y de la carga de artefactos en memoria."""
     status: str
     message: str
     model_loaded: bool
     num_core_samples: int
     eps: float
-

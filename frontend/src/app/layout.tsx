@@ -1,3 +1,4 @@
+// Responsabilidad: Layout raíz Next.js App Router con metadatos y estilos globales claros.
 import type { Metadata } from "next";
 import "./globals.css";
 

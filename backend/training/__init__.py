@@ -1,2 +1,1 @@
-# Módulo de preprocesamiento y entrenamiento local del modelo DBSCAN
-
+# Responsabilidad: Inicializa el paquete local de entrenamiento, evaluación y validación.

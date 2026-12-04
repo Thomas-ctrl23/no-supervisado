@@ -1,5 +1,12 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "version": 2,
+  "functions": {
+    "api/index.py": {
+      "includeFiles": "{app/**,artifacts/**}",
+      "excludeFiles": "{training/**,creditcard.csv,*.png}"
+    }
+  },
   "rewrites": [
     {
       "source": "/(.*)",
@@ -7,4 +14,3 @@
     }
   ]
 }
-
